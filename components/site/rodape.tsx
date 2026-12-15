@@ -17,10 +17,10 @@ export function Rodape() {
 
                 <div>
                     <h2 className="text-2xs font-bold uppercase tracking-[0.2em] text-gold">Serviços</h2>
-                    <ul className="mt-4 space-y-2">
+                    <ul className="mt-3 space-y-0.5">
                         {SERVICOS.map((s) => (
                             <li key={s.valor}>
-                                <a href="#servicos" className="text-sm text-navy-muted transition-colors hover:text-white">
+                                <a href="#servicos" className="inline-block py-1.5 text-sm text-navy-muted transition-colors hover:text-white">
                                     {s.titulo}
                                 </a>
                             </li>
@@ -30,13 +30,13 @@ export function Rodape() {
 
                 <div>
                     <h2 className="text-2xs font-bold uppercase tracking-[0.2em] text-gold">Contato</h2>
-                    <ul className="mt-4 space-y-3 text-sm">
+                    <ul className="mt-3 space-y-1 text-sm">
                         <li>
                             <a
                                 href={linkWhatsapp()}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 text-navy-muted transition-colors hover:text-white"
+                                className="flex items-center gap-2 py-1.5 text-navy-muted transition-colors hover:text-white"
                             >
                                 <MessageCircle className="size-4 text-gold" />
                                 {EMPRESA.telefoneExibicao}
@@ -48,7 +48,7 @@ export function Rodape() {
                                     href={instagram}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center gap-2 text-navy-muted transition-colors hover:text-white"
+                                    className="flex items-center gap-2 py-1.5 text-navy-muted transition-colors hover:text-white"
                                 >
                                     <IconeInstagram className="size-4 text-gold" />@{EMPRESA.instagram}
                                 </a>
@@ -58,14 +58,14 @@ export function Rodape() {
                             <li>
                                 <a
                                     href={`mailto:${EMPRESA.email}`}
-                                    className="flex items-center gap-2 text-navy-muted transition-colors hover:text-white"
+                                    className="flex items-center gap-2 py-1.5 text-navy-muted transition-colors hover:text-white"
                                 >
                                     <Mail className="size-4 text-gold" />
                                     {EMPRESA.email}
                                 </a>
                             </li>
                         )}
-                        <li className="flex items-center gap-2 text-navy-muted">
+                        <li className="flex items-center gap-2 py-1.5 text-navy-muted">
                             <MapPin className="size-4 text-gold" />
                             {EMPRESA.cidadeBase} - {EMPRESA.estado} e região
                         </li>

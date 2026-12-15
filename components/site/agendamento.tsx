@@ -322,44 +322,47 @@ export function Agendamento() {
                             </Campo>
                         </div>
 
-                        <fieldset className="flex flex-col gap-2 sm:col-span-2">
-                            <legend className="mb-2 text-sm font-medium leading-none">Veículo de preferência</legend>
-                            <div className="grid gap-2 sm:grid-cols-3">
-                                <label className={tileClasse}>
-                                    <input type="radio" value="" className="sr-only" {...register('veiculo')} />
-                                    <MarcaSelecionado />
-                                    <span className={cn(tileMidiaClasse, 'grid place-items-center text-muted-foreground')}>
-                                        <Shuffle className="size-5" />
-                                    </span>
-                                    <span className="min-w-0 sm:px-1 sm:pb-0.5">
-                                        <span className="block text-sm font-medium">Sem preferência</span>
-                                        <span className="block text-xs text-muted-foreground">O disponível</span>
-                                    </span>
-                                </label>
-                                {FROTA.map((v) => (
-                                    <label key={v.valor} className={tileClasse}>
-                                        <input type="radio" value={v.valor} className="sr-only" {...register('veiculo')} />
+                        {/* Com um só veículo não há o que escolher */}
+                        {FROTA.length > 1 && (
+                            <fieldset className="flex flex-col gap-2 sm:col-span-2">
+                                <legend className="mb-2 text-sm font-medium leading-none">Veículo de preferência</legend>
+                                <div className="grid gap-2 sm:grid-cols-3">
+                                    <label className={tileClasse}>
+                                        <input type="radio" value="" className="sr-only" {...register('veiculo')} />
                                         <MarcaSelecionado />
-                                        <span className={tileMidiaClasse}>
-                                            <Image src={v.imagem} alt="" fill sizes="(min-width: 640px) 200px, 80px" className="object-cover" />
+                                        <span className={cn(tileMidiaClasse, 'grid place-items-center text-muted-foreground')}>
+                                            <Shuffle className="size-5" />
                                         </span>
                                         <span className="min-w-0 sm:px-1 sm:pb-0.5">
-                                            <span className="block truncate text-sm font-medium">
-                                                {v.marca} {v.modelo}
-                                            </span>
-                                            <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                                                <span
-                                                    className="size-2.5 rounded-full border border-border"
-                                                    style={{ background: v.corHex }}
-                                                    aria-hidden="true"
-                                                />
-                                                {v.cor} · {v.ano}
-                                            </span>
+                                            <span className="block text-sm font-medium">Sem preferência</span>
+                                            <span className="block text-xs text-muted-foreground">O disponível</span>
                                         </span>
                                     </label>
-                                ))}
-                            </div>
-                        </fieldset>
+                                    {FROTA.map((v) => (
+                                        <label key={v.valor} className={tileClasse}>
+                                            <input type="radio" value={v.valor} className="sr-only" {...register('veiculo')} />
+                                            <MarcaSelecionado />
+                                            <span className={tileMidiaClasse}>
+                                                <Image src={v.imagem} alt="" fill sizes="(min-width: 640px) 200px, 80px" className="object-cover" />
+                                            </span>
+                                            <span className="min-w-0 sm:px-1 sm:pb-0.5">
+                                                <span className="block truncate text-sm font-medium">
+                                                    {v.marca} {v.modelo}
+                                                </span>
+                                                <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                                                    <span
+                                                        className="size-2.5 rounded-full border border-border"
+                                                        style={{ background: v.corHex }}
+                                                        aria-hidden="true"
+                                                    />
+                                                    {v.cor} · {v.ano}
+                                                </span>
+                                            </span>
+                                        </label>
+                                    ))}
+                                </div>
+                            </fieldset>
+                        )}
 
                         <Campo id="observacoes" rotulo="Observações" erro={errors.observacoes?.message} className="sm:col-span-2">
                             <Textarea

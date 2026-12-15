@@ -14,7 +14,7 @@ const DIFERENCIAIS = [
     {
         icone: CarFront,
         titulo: 'Carros confortáveis',
-        texto: 'Fiat Fastback e Chevrolet Onix, climatizados e bem cuidados.'
+        texto: 'Fiat Fastback climatizado, espaçoso e bem cuidado.'
     },
     {
         icone: Clock,

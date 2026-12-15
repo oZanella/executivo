@@ -7,7 +7,7 @@ export const PERGUNTAS_FREQUENTES = [
     {
         pergunta: 'Quantas pessoas cabem no veículo?',
         resposta:
-            'Até 4 passageiros por veículo. O Fiat Fastback tem porta-malas amplo, ideal para viagens com bagagem; o Chevrolet Onix é ótimo para trajetos na cidade e aeroporto. Para grupos maiores, consulte.'
+            'Até 4 passageiros. O Fiat Fastback tem porta-malas amplo, ideal para viagens e transfer com bagagem. Para grupos maiores, consulte.'
     },
     {
         pergunta: 'Faz transfer para o aeroporto de Porto Alegre?',

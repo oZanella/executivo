@@ -10,8 +10,9 @@ export interface Veiculo {
     passageiros: number
     itens: string[]
     /*
-     * Foto em public/. As atuais são ILUSTRATIVAS (mesmo modelo, outra cor, licença livre).
-     * Ao trocar pela foto do carro real, troque `imagem`, marque `ilustrativa: false` e remova o `credito`.
+     * Foto em public/. `ilustrativa: true` mostra o selo "Imagem ilustrativa" (foto do modelo, não do carro real).
+     * Ao trocar pela foto do carro real, troque `imagem` e marque `ilustrativa: false`.
+     * `credito` só é necessário para fotos com licença que exige atribuição (ex.: Wikimedia Commons).
      */
     imagem: string
     ilustrativa: boolean
@@ -30,32 +31,8 @@ export const FROTA: Veiculo[] = [
         descricao: 'Mais espaço e conforto para viagens, passeios na Serra e transfer com bagagem.',
         passageiros: 4,
         itens: ['Porta-malas amplo', 'Ar-condicionado', 'Posição de dirigir elevada'],
-        imagem: '/frota/fastback-2026-ilustrativo.jpg',
-        ilustrativa: true,
-        credito: {
-            autor: 'Just a Man',
-            licenca: 'CC BY 4.0',
-            url: 'https://commons.wikimedia.org/wiki/File:Fiat_Fastback_Turbo_270_2026.jpg'
-        }
-    },
-    {
-        valor: 'ONIX',
-        modelo: 'Onix',
-        marca: 'Chevrolet',
-        ano: 2019,
-        cor: 'Prata',
-        corHex: '#b8bcc2',
-        categoria: 'Hatch',
-        descricao: 'Compacto, confortável e econômico: ideal para trajetos na cidade, aeroporto e compromissos de trabalho.',
-        passageiros: 4,
-        itens: ['Ar-condicionado', 'Rodar suave e silencioso', 'Ótimo para o dia a dia'],
-        imagem: '/frota/onix-2019-ilustrativo.jpg',
-        ilustrativa: true,
-        credito: {
-            autor: 'Maxi-Napo-99',
-            licenca: 'CC BY 4.0',
-            url: 'https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Onix_Joy_1.4_LS_Black_Edition.jpg'
-        }
+        imagem: '/frota/fastback.png',
+        ilustrativa: true
     }
 ]
 

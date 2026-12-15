@@ -14,7 +14,7 @@ export const EMPRESA = {
     whatsapp: '5554996638836',
     telefoneExibicao: '(54) 99663-8836',
     // @ do Instagram, sem a URL
-    instagram: 'olendutra',
+    instagram: 'moto.ristaexecutivo01',
     pagamento: 'Pix, cartão ou parcelado',
     // TODO: preencher se houver e-mail de contato
     email: '',

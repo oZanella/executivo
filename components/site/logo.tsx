@@ -45,7 +45,7 @@ export function Logo() {
                 <span className="text-base font-extrabold tracking-tight text-navy-foreground sm:text-lg">
                     {EMPRESA.nome}
                 </span>
-                <span className="mt-1 text-3xs font-semibold uppercase tracking-[0.22em] text-gold">
+                <span className="mt-1 text-3xs font-semibold uppercase tracking-[0.12em] text-gold min-[360px]:tracking-[0.22em]">
                     Transporte executivo
                 </span>
             </span>

@@ -29,7 +29,7 @@ export function Cabecalho() {
 
     return (
         <header className="sticky top-0 z-40 border-b border-white/10 bg-navy/85 text-navy-foreground backdrop-blur-md">
-            <div className="container flex h-16 items-center justify-between gap-4">
+            <div className="container flex h-16 items-center justify-between gap-2 min-[360px]:gap-4">
                 <a href="#inicio" className="shrink-0" onClick={() => setAberto(false)}>
                     <Logo />
                 </a>

@@ -5,7 +5,7 @@ import { EMPRESA, linkWhatsapp } from '@/shared/constants/empresa'
 import { cn } from '@/lib/utils'
 
 const DESTAQUES = [
-    { icone: CarFront, texto: 'Fiat Fastback e Chevrolet Onix' },
+    { icone: CarFront, texto: 'Fiat Fastback' },
     { icone: Users, texto: 'Até 4 passageiros' },
     { icone: ShieldCheck, texto: 'Segurança em 1º lugar' }
 ]

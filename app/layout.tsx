@@ -57,7 +57,7 @@ const dadosEstruturados = {
     paymentAccepted: 'Pix, Cartão',
     areaServed: [
         ...CIDADES_ATENDIDAS.map((cidade) => ({ '@type': 'City', name: cidade })),
-        ...ESTADOS_VIAGENS.map((estado) => ({ '@type': 'State', name: estado }))
+        ...ESTADOS_VIAGENS.map((estado) => ({ '@type': 'State', name: estado.nome }))
     ]
 }
 

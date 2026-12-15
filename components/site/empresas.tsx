@@ -42,7 +42,7 @@ export function Empresas() {
                         href={linkWhatsapp()}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={cn(buttonVariants({ size: 'lg' }), 'mt-8')}
+                        className={cn(buttonVariants({ size: 'lg' }), 'mt-8 h-auto min-h-12 w-full whitespace-normal py-3 text-center sm:w-auto')}
                     >
                         <MessageCircle />
                         Solicitar proposta corporativa
