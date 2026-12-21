@@ -21,7 +21,7 @@ app/                 # layout (fontes, SEO, JSON-LD), page.tsx (monta as seçõe
 components/ui/       # Button, Input, Textarea, Label, Card, ThemeToggle (mesmos padrões do Safeloc)
 components/site/     # uma seção da landing por arquivo (hero, servicos, turismo, empresas, regioes...)
 shared/constants/    # TODO o conteúdo editável: empresa.ts (nome, WhatsApp, Instagram), servicos, regioes,
-                     # destinos, depoimentos, faq
+                     # destinos, depoimentos, faq, frota, roteiros (cena do carro)
 lib/utils.ts         # cn()
 ```
 

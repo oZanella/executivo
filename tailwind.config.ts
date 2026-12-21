@@ -78,6 +78,12 @@ const config: Config = {
                 gold: 'hsl(var(--gold))',
                 whatsapp: 'hsl(var(--whatsapp))'
             },
+            keyframes: {
+                letreiro: { to: { transform: 'translateX(-50%)' } }
+            },
+            animation: {
+                letreiro: 'letreiro 45s linear infinite'
+            },
             borderRadius: {
                 lg: 'var(--radius)',
                 md: 'calc(var(--radius) - 2px)',

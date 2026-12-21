@@ -18,7 +18,7 @@ export function TituloSecao({
     className
 }: TituloSecaoProps) {
     return (
-        <div className={cn('max-w-2xl', alinhamento === 'centro' && 'mx-auto text-center', className)}>
+        <div className={cn('revelar max-w-2xl', alinhamento === 'centro' && 'mx-auto text-center', className)}>
             <p
                 className={cn(
                     'text-2xs font-bold uppercase tracking-[0.2em]',

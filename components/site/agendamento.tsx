@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect } from 'react'
 import Image from 'next/image'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -17,6 +18,7 @@ import { TituloSecao } from '@/components/site/titulo-secao'
 import { EMPRESA, linkWhatsapp } from '@/shared/constants/empresa'
 import { FROTA, MAX_PASSAGEIROS } from '@/shared/constants/frota'
 import { SERVICOS } from '@/shared/constants/servicos'
+import { aoPreencherOrcamento } from '@/lib/orcamento'
 import { cn } from '@/lib/utils'
 
 // Data local (não UTC): à noite no Brasil o toISOString já estaria no dia seguinte e bloquearia "hoje"
@@ -126,6 +128,8 @@ export function Agendamento() {
         register,
         control,
         handleSubmit,
+        setValue,
+        clearErrors,
         formState: { errors }
     } = useForm<FormDados>({
         resolver: zodResolver(schema),
@@ -141,6 +145,20 @@ export function Agendamento() {
             observacoes: ''
         }
     })
+
+    // Botões "orçar" espalhados pela página chegam aqui com serviço e trajeto já escolhidos
+    useEffect(
+        () =>
+            aoPreencherOrcamento((dados) => {
+                for (const campo of ['servico', 'origem', 'destino'] as const) {
+                    const valor = dados[campo]
+                    if (valor === undefined) continue
+                    setValue(campo, valor, { shouldDirty: true })
+                    clearErrors(campo)
+                }
+            }),
+        [setValue, clearErrors]
+    )
 
     function enviar(dados: FormDados) {
         window.open(linkWhatsapp(montarMensagem(dados)), '_blank', 'noopener,noreferrer')
@@ -193,6 +211,7 @@ export function Agendamento() {
                 </div>
 
                 <form
+                    id="formulario"
                     onSubmit={handleSubmit(enviar)}
                     noValidate
                     className="rounded-2xl border border-border bg-card shadow-xl shadow-black/5"

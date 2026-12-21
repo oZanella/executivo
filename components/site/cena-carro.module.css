@@ -1,0 +1,220 @@
+/*
+ * O carro (foto recortada) aponta para a esquerda, então o cenário corre para a direita.
+ * Cada camada é mais larga que a cena em um período da própria estampa e anda exatamente esse período,
+ * para o laço emendar. Só transform é animado, sem repintura a cada quadro.
+ */
+.cena {
+    position: relative;
+    height: clamp(15rem, 42vw, 25rem);
+    overflow: hidden;
+    container-type: inline-size;
+    perspective: 1200px;
+    background: linear-gradient(180deg, #0d1630 0%, #26335f 28%, #8a5247 50%, #e09a52 64%, #0b1122 64.5%);
+}
+
+.mundo {
+    position: absolute;
+    inset: -3%;
+    transform: rotateX(var(--giro-x, 0deg)) rotateY(var(--giro-y, 0deg));
+    transition: transform 0.45s ease-out;
+}
+
+.sol {
+    position: absolute;
+    right: 14%;
+    bottom: 20%;
+    width: 38cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 214 140 / 0.95) 0 11%, rgb(255 176 88 / 0.45) 24%, transparent 66%);
+}
+
+.serra {
+    position: absolute;
+    left: calc(var(--periodo) * -1);
+    right: 0;
+    bottom: 35%;
+    background-repeat: repeat-x;
+    background-position: left bottom;
+    background-size: var(--periodo) auto;
+    animation: correr var(--tempo) linear infinite;
+}
+
+.serraLonge {
+    --periodo: 1600px;
+    --tempo: 110s;
+    height: 220px;
+    background-image: url('/cena/serra-longe.svg');
+}
+
+.serraPerto {
+    --periodo: 1400px;
+    --tempo: 32s;
+    height: 180px;
+    background-image: url('/cena/serra-perto.svg');
+}
+
+.estrada {
+    position: absolute;
+    inset: auto 0 0;
+    height: 36%;
+    background:
+        radial-gradient(ellipse 40% 60% at 72% 0%, rgb(224 154 82 / 0.35), transparent),
+        linear-gradient(180deg, #2f2c42 0%, #191d33 35%, #0a0f1f 100%);
+}
+
+/* Inclinação das faixas acompanha a perspectiva da foto do carro */
+.linha {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    overflow: hidden;
+}
+
+.linha::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 calc(var(--periodo) * -1);
+    background: repeating-linear-gradient(90deg, var(--cor) 0 45%, transparent 45% 100%) 0 0 / var(--periodo) 100%;
+    animation: correr var(--tempo) linear infinite;
+}
+
+.linhaLonge {
+    --periodo: 200px;
+    --tempo: 0.55s;
+    --cor: rgb(255 236 205 / 0.4);
+    top: 20%;
+    height: 3px;
+    transform: rotate(-1deg);
+}
+
+.linhaPerto {
+    --periodo: 460px;
+    --tempo: 0.7s;
+    --cor: rgb(255 240 215 / 0.75);
+    bottom: 13%;
+    height: 7px;
+    transform: rotate(-2.5deg);
+}
+
+.mureta {
+    --periodo: 150px;
+    position: absolute;
+    left: calc(var(--periodo) * -1);
+    right: 0;
+    bottom: 34.5%;
+    height: 20px;
+    background:
+        linear-gradient(180deg, #8b8494 0 2px, #56536b 2px 8px, transparent 8px),
+        linear-gradient(90deg, #3d3c55 0 7px, transparent 7px) 0 0 / var(--periodo) 100%;
+    animation: correr 0.5s linear infinite;
+}
+
+.carro {
+    --largura: min(42rem, 80cqw);
+    position: absolute;
+    left: calc(50% - var(--largura) / 2);
+    bottom: 11%;
+    width: var(--largura);
+    animation: passar 14s infinite;
+}
+
+.balanco {
+    position: relative;
+    animation: balancar 0.8s ease-in-out infinite alternate;
+}
+
+.sombra {
+    position: absolute;
+    inset: auto -2% -3% 0;
+    height: 24%;
+    transform: rotate(-6deg);
+    /* Contato das duas rodas próximas + sombra do assoalho */
+    background:
+        radial-gradient(ellipse 13% 22% at 43% 60%, rgb(0 0 0 / 0.95), transparent),
+        radial-gradient(ellipse 12% 22% at 85% 62%, rgb(0 0 0 / 0.95), transparent),
+        radial-gradient(ellipse 50% 50% at 50% 48%, rgb(0 0 0 / 0.92) 45%, transparent);
+    filter: blur(5px);
+}
+
+.farol {
+    position: absolute;
+    left: 16%;
+    top: 29%;
+    width: 24%;
+    aspect-ratio: 1.5;
+    background: radial-gradient(ellipse, rgb(255 246 220 / 0.6), rgb(255 226 160 / 0.18) 40%, transparent 68%);
+    mix-blend-mode: screen;
+}
+
+.cena[data-parada='true'] *,
+.cena[data-parada='true'] *::before {
+    animation-play-state: paused;
+}
+
+@keyframes correr {
+    to {
+        transform: translateX(var(--periodo));
+    }
+}
+
+/* Entra pela direita, acompanha a câmera por uns 8s e sai pela esquerda */
+@keyframes passar {
+    0% {
+        transform: translate(calc(50cqw + 60%), -8%) scale(0.82);
+        animation-timing-function: cubic-bezier(0.16, 0.8, 0.3, 1);
+    }
+    22% {
+        transform: translate(4%, -1%) scale(0.98);
+        animation-timing-function: ease-in-out;
+    }
+    80% {
+        transform: translate(-4%, 0) scale(1.02);
+        animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+    }
+    94%,
+    100% {
+        transform: translate(calc(-50cqw - 70%), 8%) scale(1.16);
+    }
+}
+
+@keyframes balancar {
+    from {
+        transform: translateY(0) rotate(-0.12deg);
+    }
+    to {
+        transform: translateY(-3px) rotate(0.12deg);
+    }
+}
+
+@media (max-width: 640px) {
+    .carro {
+        --largura: 92cqw;
+        bottom: 13%;
+    }
+    .serraLonge {
+        --periodo: 1000px;
+        height: 138px;
+    }
+    .serraPerto {
+        --periodo: 900px;
+        height: 116px;
+    }
+    .mureta {
+        height: 14px;
+    }
+    .linhaPerto {
+        --periodo: 260px;
+        height: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cena *,
+    .cena *::before {
+        animation: none;
+    }
+    .mundo {
+        transform: none;
+    }
+}

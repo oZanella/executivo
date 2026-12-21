@@ -8,7 +8,7 @@ export function Rodape() {
     const instagram = linkInstagram()
 
     return (
-        <footer className="bg-navy text-navy-foreground">
+        <footer className="bg-navy pb-20 text-navy-foreground sm:pb-0">
             <div className="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
                 <div>
                     <Logo />

@@ -100,4 +100,21 @@
         background-clip: text;
         color: transparent;
     }
+    /* Aparece ao rolar. Só CSS: navegador sem suporte (ou com movimento reduzido) mostra o conteúdo direto */
+    @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+            .revelar {
+                animation: revelar linear both;
+                animation-timeline: view();
+                animation-range: entry 0% entry 60%;
+            }
+        }
+    }
+}
+
+@keyframes revelar {
+    from {
+        opacity: 0;
+        translate: 0 2rem;
+    }
 }

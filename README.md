@@ -16,6 +16,9 @@ Edite `shared/constants/empresa.ts`:
 - `email` — opcional
 - `imagemHero` — foto real dos veículos em `public/` (ex.: `/hero.jpg`)
 
+A cena animada do topo usa o primeiro veículo de `frota.ts` (campo `recorte`: foto do carro sem fundo) e os
+trajetos de `roteiros.ts`.
+
 E revise `regioes.ts` (cidades atendidas) e `depoimentos.ts` (apenas depoimentos reais).
 
 Deploy recomendado: Vercel (mesmo fluxo do Safeloc), configurando `NEXT_PUBLIC_SITE_URL`.
